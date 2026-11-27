@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="An educational detective game: investigate a fictional data theft with Linux commands in a simulated browser terminal."
+    />
+    <title>Cyber Detective: The Missing Files</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#term-input">Skip to terminal input</a>
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="13" cy="13" r="8.5" fill="none" stroke="currentColor" stroke-width="2.5" />
+          <path d="M19.5 19.5 28 28" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          <path d="M9 13h2l1.5-3 2 6 1.5-3h1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <div>
+          <div class="brand-title">Cyber Detective</div>
+          <div class="brand-sub">The Missing Files · Case IR-0315</div>
+        </div>
+      </div>
+
+      <ol class="progress" id="progress" aria-label="Mission progress"></ol>
+
+      <div class="top-actions">
+        <button class="sim-badge" id="sim-badge" type="button" title="What does simulated mean?">
+          <span class="dot" aria-hidden="true"></span> Simulated terminal
+        </button>
+        <button class="btn btn-ghost" id="btn-help" type="button">Help</button>
+        <button class="btn btn-ghost btn-danger" id="btn-reset" type="button">Reset case</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="terminal" aria-label="Simulated Linux terminal">
+        <div class="term-titlebar">
+          <span class="term-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="term-title">investigator@archive01 (simulated, not a real shell)</span>
+          <button class="term-tool" id="btn-clear" type="button" title="Clear screen (Ctrl+L)">clear</button>
+        </div>
+        <div class="term-output" id="term-output" role="log" aria-live="polite" aria-label="Terminal output"></div>
+        <form class="term-inputline" id="term-form" autocomplete="off">
+          <label class="term-prompt" id="term-prompt" for="term-input"></label>
+          <input
+            id="term-input"
+            class="term-input"
+            type="text"
+            spellcheck="false"
+            autocapitalize="off"
+            autocorrect="off"
+            enterkeyhint="send"
+            aria-describedby="term-hintline"
+          />
+        </form>
+        <div class="term-hintline" id="term-hintline">
+          <kbd>Enter</kbd> run · <kbd>Tab</kbd> complete · <kbd>↑</kbd><kbd>↓</kbd> history · <kbd>Ctrl</kbd>+<kbd>L</kbd> clear ·
+          type <code>help</code> for commands
+        </div>
+      </section>
+
+      <aside class="side" aria-label="Case file">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab" id="tab-case" aria-controls="panel-case" aria-selected="true">Case file</button>
+          <button role="tab" class="tab" id="tab-guide" aria-controls="panel-guide" aria-selected="false">Field guide</button>
+          <button role="tab" class="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false">Notes</button>
+        </div>
+        <div class="panel" id="panel-case" role="tabpanel" aria-labelledby="tab-case"></div>
+        <div class="panel" id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden></div>
+        <div class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden></div>
+      </aside>
+    </main>
+
+    <div class="toast-region" id="toasts" aria-live="polite"></div>
+    <dialog class="modal" id="modal"></dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

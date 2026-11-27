@@ -1,0 +1,22 @@
+{
+  "name": "cyber-detective",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Cyber Detective: The Missing Files - an educational browser game with a simulated Linux terminal.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  },
+  "overrides": {
+    "rollup": "npm:@rollup/wasm-node@^4"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
