@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Cyber Detective app icon</title>
+  <desc id="desc">A mint magnifying glass with a terminal prompt on midnight blue.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#183343"/>
+      <stop offset=".55" stop-color="#0b1b2a"/>
+      <stop offset="1" stop-color="#070f1c"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".3" cy=".26" r=".75">
+      <stop stop-color="#3ddca3" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#3ddca3" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mint" x1=".1" y1="0" x2=".9" y2="1">
+      <stop stop-color="#d4ffe9"/>
+      <stop offset=".45" stop-color="#7cf2bf"/>
+      <stop offset="1" stop-color="#33cb9b"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h512v512H0z"/>
+  <path fill="url(#light)" d="M0 0h512v512H0z"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#b8ffdc" stroke-opacity=".08" stroke-width="2"/>
+  <path d="m310 310 84 84" fill="none" stroke="#04141c" stroke-width="58" stroke-linecap="round"/>
+  <path d="m310 310 84 84" fill="none" stroke="url(#mint)" stroke-width="44" stroke-linecap="round"/>
+  <circle cx="226" cy="226" r="114" fill="#0b222a" stroke="url(#mint)" stroke-width="34"/>
+  <path d="m181 198 28 28-28 28m59 0h34" fill="none" stroke="#baffdd" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M388 88v24m-12-12h24" fill="none" stroke="#93f3c5" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="113" cy="381" r="5" fill="#93f3c5" fill-opacity=".45"/>
+</svg>

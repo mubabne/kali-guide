@@ -1,0 +1,14 @@
+import { pathToFileURL } from 'node:url';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import path from 'node:path';
+const [web, out] = process.argv.slice(2);
+const imp = (p) => import(pathToFileURL(path.join(web, 'src', p)).href);
+const { buildWorld, PATHS } = await imp('game/world.js');
+const { DOCS, GUIDE_SECTIONS } = await imp('terminal/docs.js');
+const { MISSIONS, FINAL_TIMELINE } = await imp('game/missions.js');
+const { CASE_CLOCK_START } = await imp('game/state.js');
+mkdirSync(out, { recursive: true });
+writeFileSync(path.join(out, 'world.json'), JSON.stringify(buildWorld()));
+writeFileSync(path.join(out, 'docs.json'), JSON.stringify({ docs: DOCS, sections: GUIDE_SECTIONS }, null, 1));
+writeFileSync(path.join(out, 'missions.json'), JSON.stringify({ missions: MISSIONS, timeline: FINAL_TIMELINE, paths: PATHS, clockStart: CASE_CLOCK_START }, null, 1));
+console.log(MISSIONS.map((m) => `${m.id}: ${m.objectives.map((o) => o.id + '/' + o.kind).join(' ')}`).join('\n'));
